@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصّة شرح: نظم المعلومات المحاسبية</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --txt:#e2e8f0;
+    --muted:#94a3b8; --brand:#38bdf8; --brand2:#22d3ee; --ok:#22c55e;
+    --bad:#ef4444; --warn:#f59e0b; --line:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+    radial-gradient(1200px 600px at 90% -10%,#1e3a5f 0%,transparent 60%),var(--bg);
+    color:var(--txt);line-height:1.8}
+  header{padding:26px 18px;text-align:center;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(56,189,248,.08),transparent)}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;color:var(--muted)}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:280px 1fr;gap:18px}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;height:fit-content;position:sticky;top:14px}
+  .side h3{margin:6px 8px 12px;font-size:.95rem;color:var(--muted)}
+  .chap-btn{display:block;width:100%;text-align:right;background:transparent;border:0;color:var(--txt);
+    padding:11px 12px;border-radius:10px;cursor:pointer;font-size:.92rem;margin-bottom:4px;transition:.15s}
+  .chap-btn:hover{background:var(--panel2)}
+  .chap-btn.active{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#03263a;font-weight:700}
+  .exam-btn{background:linear-gradient(90deg,#f59e0b,#f97316);color:#2a1503;font-weight:700;margin-top:10px}
+  .exam-btn.active{background:linear-gradient(90deg,#f59e0b,#f97316);color:#2a1503}
+  .main{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:60vh}
+  h2.ch-title{margin-top:0;font-size:1.35rem;color:var(--brand)}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .card h4{margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  ul.sum{margin:0;padding-inline-start:22px}
+  ul.sum li{margin:8px 0}
+  .audio-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  button.btn{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#03263a;border:0;
+    padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.92rem;transition:.15s}
+  button.btn:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .speed{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
+  select,input{font-family:inherit}
+  select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px}
+  .q{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .q .qhead{font-weight:700;margin-bottom:12px}
+  .badge{font-size:.72rem;background:#0b3a52;color:var(--brand2);padding:2px 8px;border-radius:20px;margin-inline-start:8px}
+  .badge.src{background:#3a2a0b;color:#fbbf24}
+  .opt{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin:7px 0;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand);background:#0b3a52}
+  .opt.correct{border-color:var(--ok);background:rgba(34,197,94,.15)}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.15)}
+  textarea{width:100%;min-height:80px;background:var(--panel);color:var(--txt);border:1px solid var(--line);
+    border-radius:10px;padding:10px;resize:vertical;font-size:.92rem}
+  .feedback{margin-top:12px;padding:12px;border-radius:10px;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:rgba(34,197,94,.12);border:1px solid var(--ok)}
+  .feedback.poor{background:rgba(245,158,11,.12);border:1px solid var(--warn)}
+  .feedback .ftitle{font-weight:700;margin-bottom:6px}
+  .small{color:var(--muted);font-size:.85rem}
+  .qaudio{background:transparent;border:1px solid var(--line);color:var(--brand2);border-radius:8px;
+    padding:4px 10px;cursor:pointer;font-size:.8rem;margin-inline-start:8px}
+  .progress{height:6px;background:var(--panel);border-radius:6px;overflow:hidden;margin:14px 0}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.3s}
+  .score{font-weight:700;color:var(--brand2)}
+  .tf-wrap{display:flex;gap:10px}
+  .tf-wrap .opt{flex:1;text-align:center}
+  footer{text-align:center;color:var(--muted);padding:24px;font-size:.85rem}
+  .notice{background:rgba(245,158,11,.1);border:1px solid var(--warn);border-radius:10px;padding:10px;font-size:.85rem;color:#fde68a}
+  .result-box{background:linear-gradient(135deg,#0b3a52,#103a2e);border:1px solid var(--brand);
+    border-radius:14px;padding:18px;margin:14px 0;text-align:center}
+  .result-box .big{font-size:2rem;font-weight:800;color:var(--brand2)}
+  .exam-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎧 منصّة الشرح الصوتي — نظم المعلومات المحاسبية</h1>
+  <p>اسمع الملخص بصوتك العربي · ذاكر النقاط · جاوب الأسئلة وخليها تتصحح وتتشرحلك</p>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <h3>📚 الفصول</h3>
+    <div id="nav"></div>
+    <button class="chap-btn exam-btn" id="examBtn">🏆 الاختبار الشامل</button>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<footer>
+  أداة مذاكرة تفاعلية · الشرح الصوتي يعتمد على ميزة قراءة النص في متصفحك (Text-to-Speech)
+</footer>
+
+<script src="data.js"></script>
+<script>
+const nav = document.getElementById('nav');
+const main = document.getElementById('main');
+const examBtn = document.getElementById('examBtn');
+let current = 0;       // فهرس الفصل الحالي
+let examMode = false;  // وضع الاختبار الشامل
+let synth = window.speechSynthesis;
+let voicesReady = false;
+let cachedVoices = [];
+
+// تحميل الأصوات (بعض المتصفحات تحمّلها بشكل غير متزامن)
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  cachedVoices = synth.getVoices();
+  if(cachedVoices.length){ voicesReady = true; if(typeof fillVoiceSelect==='function') fillVoiceSelect(); }
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  synth.onvoiceschanged = loadVoices;
+  // محاولات متكررة لضمان تحميل الأصوات
+  let tries=0;
+  const iv=setInterval(()=>{ loadVoices(); if(voicesReady||++tries>20) clearInterval(iv); },250);
+}
+
+// بناء القائمة الجانبية
+COURSE.chapters.forEach((ch,i)=>{
+  const b=document.createElement('button');
+  b.className='chap-btn'+(i===0?' active':'');
+  b.textContent=ch.title;
+  b.onclick=()=>{ examMode=false; current=i; stopAudio(); setActive(b); render(); scrollTop(); };
+  nav.appendChild(b);
+});
+examBtn.onclick=()=>{ examMode=true; stopAudio(); setActive(examBtn); renderExam(); scrollTop(); };
+
+function setActive(el){
+  document.querySelectorAll('.chap-btn').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+function scrollTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function stopAudio(){ if(synth && (synth.speaking||synth.pending)) synth.cancel(); }
+
+let selectedVoice = ''; // اسم الصوت الذي اختاره المستخدم (إن وُجد)
+
+function pickVoice(){
+  const voices = (cachedVoices && cachedVoices.length) ? cachedVoices : synth.getVoices();
+  if(!voices || !voices.length) return null;
+  // 0) لو المستخدم اختار صوتًا معيّنًا
+  if(selectedVoice){
+    const chosen = voices.find(x=>x.name===selectedVoice);
+    if(chosen) return chosen;
+  }
+  // 1) أفضل خيار: صوت لغته عربية
+  let v = voices.find(x=>/^ar(\b|-)/i.test(x.lang)) || voices.find(x=>/ar/i.test(x.lang));
+  // 2) أو صوت اسمه يدل على العربية
+  if(!v) v = voices.find(x=>/arab|عرب/i.test(x.name));
+  return v || null; // لو null هيستخدم الصوت الافتراضي للنظام
+}
+
+// تعبئة قائمة الأصوات المتاحة
+function fillVoiceSelect(){
+  const sel=document.getElementById('voiceSel');
+  if(!sel) return;
+  const voices=(cachedVoices&&cachedVoices.length)?cachedVoices:synth.getVoices();
+  if(!voices.length){ sel.innerHTML='<option>(لا توجد أصوات بعد...)</option>'; return; }
+  const arVoices=voices.filter(v=>/ar/i.test(v.lang)||/arab|عرب/i.test(v.name));
+  let opts='';
+  if(arVoices.length){
+    opts+='<optgroup label="أصوات عربية">'+arVoices.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('')+'</optgroup>';
+  }
+  opts+='<optgroup label="كل الأصوات">'+voices.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('')+'</optgroup>';
+  sel.innerHTML=opts;
+  // اختر تلقائيًا أول صوت عربي إن وُجد
+  if(arVoices.length){ sel.value=arVoices[0].name; selectedVoice=arVoices[0].name; }
+}
+
+// اختبار سريع للصوت + رسالة توضيحية
+function testVoice(){
+  if(!('speechSynthesis' in window)){
+    showVoiceMsg('⚠️ متصفحك لا يدعم القراءة الصوتية. افتح الموقع على Chrome أو Edge.');
+    return;
+  }
+  loadVoices();
+  const voices=(cachedVoices&&cachedVoices.length)?cachedVoices:synth.getVoices();
+  const arVoices=voices.filter(v=>/ar/i.test(v.lang)||/arab|عرب/i.test(v.name));
+  if(!voices.length){
+    showVoiceMsg('⏳ الأصوات لسه بتتحمّل... استنى ثانيتين ودوس «اختبار الصوت» تاني.');
+    return;
+  }
+  if(arVoices.length){
+    showVoiceMsg('✅ في صوت عربي متاح ('+arVoices[0].name+'). دوس «شغّل الشرح» وهتسمعه.');
+  } else {
+    showVoiceMsg('ℹ️ مفيش صوت عربي مثبّت على جهازك، فهيقرا بأقرب صوت متاح. لتثبيت صوت عربي على ويندوز: Settings ← Time & language ← Language ← Add a language ← العربية ← فعّل Speech.');
+  }
+  fillVoiceSelect();
+  speak('السلام عليكم، هذا اختبار للصوت العربي.', 1);
+}
+
+function doSpeak(text, rate){
+  stopAudio();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=rate||1; u.pitch=1; u.volume=1;
+  const v=pickVoice();
+  if(v){ u.voice=v; u.lang=v.lang; }
+  else { u.lang='ar-SA'; } // محاولة أخيرة باللغة العربية
+  u.onerror = (e)=>{ showVoiceMsg('⚠️ حصلت مشكلة في تشغيل الصوت ('+(e.error||'خطأ')+'). جرّب متصفح Chrome أو Edge، وتأكد إن صوت النظام مش مكتوم.'); };
+  // بعض المتصفحات تتوقف لو لم يكن هناك تفاعل؛ نتأكد من الاستئناف
+  try { synth.resume(); } catch(e){}
+  synth.speak(u);
+}
+
+function speak(text, rate){
+  if(!('speechSynthesis' in window)){
+    showVoiceMsg('⚠️ متصفحك لا يدعم القراءة الصوتية. افتح الموقع على Chrome أو Edge على الكمبيوتر.');
+    return;
+  }
+  // لو الأصوات لسه مش جاهزة، استنى لحظة وحاول تاني
+  if(!voicesReady){
+    loadVoices();
+    if(!voicesReady){
+      setTimeout(()=>doSpeak(text, rate), 350);
+      return;
+    }
+  }
+  doSpeak(text, rate);
+}
+
+function showVoiceMsg(msg){
+  // نعرض الرسالة في أقرب مكان مناسب أعلى الصفحة
+  let box = document.getElementById('voiceMsg');
+  if(!box){
+    box=document.createElement('div');
+    box.id='voiceMsg'; box.className='notice'; box.style.margin='12px 0';
+    main.prepend(box);
+  }
+  box.textContent=msg;
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ============ عرض الفصل ============ */
+function render(){
+  const ch=COURSE.chapters[current];
+  let html=`<h2 class="ch-title">${ch.title}</h2><div id="ttsWarn"></div>`;
+
+  html+=`<div class="card">
+    <h4>🔊 الشرح الصوتي المبسّط</h4>
+    <div class="audio-bar">
+      <button class="btn" onclick="playNarration()">▶️ شغّل الشرح</button>
+      <button class="btn ghost" onclick="stopAudio()">⏹️ إيقاف</button>
+      <button class="btn ghost" onclick="testVoice()">🎤 اختبار الصوت</button>
+      <span class="speed">السرعة:
+        <select id="rate">
+          <option value="0.8">بطيء</option>
+          <option value="1" selected>عادي</option>
+          <option value="1.2">سريع</option>
+        </select>
+      </span>
+    </div>
+    <div class="audio-bar" style="margin-top:8px">
+      <span class="speed">الصوت:
+        <select id="voiceSel" onchange="selectedVoice=this.value"></select>
+      </span>
+    </div>
+    <p class="small" style="margin-top:10px">📝 نص الشرح:</p>
+    <p style="margin:0">${ch.narration}</p>
+  </div>`;
+
+  html+=`<div class="card">
+    <h4>⚡ الملخص في نقاط</h4>
+    <ul class="sum">${ch.summary.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <button class="btn ghost" style="margin-top:8px" onclick="readSummary()">🔊 اقرأ الملخص صوتيًا</button>
+  </div>`;
+
+  html+=`<div class="card">
+    <h4>🧠 اختبر نفسك (${ch.questions.length} سؤال)</h4>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="small">النتيجة: <span class="score" id="score">0 / ${ch.questions.length}</span></div>
+    <div id="quiz"></div>
+  </div>`;
+
+  main.innerHTML=html;
+  buildQuiz(ch.questions, false);
+  checkTTS('ttsWarn');
+  fillVoiceSelect();
+}
+
+function checkTTS(id){
+  const w=document.getElementById(id);
+  if(w && !('speechSynthesis' in window)){
+    w.innerHTML=`<div class="notice">⚠️ متصفحك لا يدعم القراءة الصوتية. جرّب Chrome أو Edge على الكمبيوتر.</div>`;
+  }
+}
+function playNarration(){ speak(COURSE.chapters[current].narration, parseFloat(document.getElementById('rate').value)); }
+function readSummary(){ speak("ملخص الفصل: "+COURSE.chapters[current].summary.join('. '), parseFloat(document.getElementById('rate')?.value||1)); }
+
+/* ============ الاختبار الشامل ============ */
+let examQuestions=[];
+function renderExam(){
+  let html=`<h2 class="ch-title">🏆 الاختبار الشامل — كل الفصول</h2><div id="ttsWarn2"></div>`;
+  html+=`<div class="card">
+    <div class="exam-controls">
+      <span>عدد الأسئلة:</span>
+      <select id="examCount">
+        <option value="16">16 سؤال (سهل)</option>
+        <option value="24" selected>24 سؤال (متوسط)</option>
+        <option value="40">40 سؤال (شامل)</option>
+      </select>
+      <button class="btn" onclick="startExam()">🚀 ابدأ الاختبار</button>
+      <button class="btn ghost" onclick="renderExam()">🔄 إعادة الضبط</button>
+    </div>
+    <p class="small">يتم اختيار الأسئلة عشوائيًا من كل الفصول الثمانية. جاوب كل الأسئلة ثم اضغط «أنهِ الاختبار» لعرض نتيجتك.</p>
+  </div>`;
+  html+=`<div id="examArea"></div>`;
+  main.innerHTML=html;
+  checkTTS('ttsWarn2');
+}
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function startExam(){
+  const n=parseInt(document.getElementById('examCount').value);
+  // اجمع كل الأسئلة مع مصدر الفصل
+  let pool=[];
+  COURSE.chapters.forEach(ch=>ch.questions.forEach(q=>pool.push({...q, src:ch.id})));
+  examQuestions=shuffle(pool).slice(0,n);
+  const area=document.getElementById('examArea');
+  area.innerHTML=`<div class="card">
+    <h4>📝 أجب عن كل الأسئلة (${examQuestions.length})</h4>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="small">تمت الإجابة: <span class="score" id="score">0 / ${examQuestions.length}</span></div>
+    <div id="quiz"></div>
+    <button class="btn" style="margin-top:14px;width:100%" onclick="finishExam()">✅ أنهِ الاختبار واعرض النتيجة</button>
+    <div id="examResult"></div>
+  </div>`;
+  buildQuiz(examQuestions, true);
+}
+
+function finishExam(){
+  let correct=0;
+  examQuestions.forEach((q,qi)=>{
+    if(!answered[qi])return;
+    if(q.type==='mcq'&&selections[qi]===q.answer)correct++;
+    else if(q.type==='tf'&&selections[qi]===q.answer)correct++;
+    else if(q.type==='open'&&scoreOpen[qi])correct++;
+  });
+  const total=examQuestions.length;
+  const pct=Math.round(correct/total*100);
+  let grade = pct>=85?'ممتاز 🌟':pct>=70?'جيد جدًا 👏':pct>=50?'جيد 👍':'محتاج مراجعة 📚';
+  // نقاط الضعف حسب الفصل
+  let weak={};
+  examQuestions.forEach((q,qi)=>{
+    let ok = (q.type==='mcq'&&selections[qi]===q.answer)||(q.type==='tf'&&selections[qi]===q.answer)||(q.type==='open'&&scoreOpen[qi]);
+    if(answered[qi] && !ok){ weak[q.src]=(weak[q.src]||0)+1; }
+  });
+  let weakHtml='';
+  const wk=Object.keys(weak);
+  if(wk.length){
+    weakHtml='<div class="small" style="margin-top:10px">📌 راجع هذه الفصول: '+
+      wk.map(id=>'الفصل '+id+' ('+weak[id]+' خطأ)').join('، ')+'</div>';
+  } else {
+    weakHtml='<div class="small" style="margin-top:10px">👏 لا توجد نقاط ضعف واضحة، أحسنت!</div>';
+  }
+  document.getElementById('examResult').innerHTML=
+    `<div class="result-box">
+      <div class="big">${correct} / ${total}</div>
+      <div style="font-size:1.2rem;margin:6px 0">${pct}% — ${grade}</div>
+      ${weakHtml}
+      <button class="btn" style="margin-top:12px" onclick="speak('نتيجتك ${correct} من ${total}, أي ${pct} بالمئة. التقدير ${grade}',1)">🔊 اسمع نتيجتك</button>
+    </div>`;
+  document.getElementById('examResult').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============ بناء الأسئلة (مشترك) ============ */
+let answered={}, selections={}, scoreOpen={};
+let activeQuestions=[]; // الأسئلة المعروضة حاليًا
+
+function buildQuiz(qs, isExam){
+  answered={}; selections={}; scoreOpen={};
+  activeQuestions=qs;
+  const box=document.getElementById('quiz');
+  box.innerHTML=qs.map((q,qi)=>{
+    let srcBadge = isExam ? `<span class="badge src">فصل ${q.src}</span>` : '';
+    let inner=`<div class="qhead">س${qi+1}. ${q.q}
+      <span class="badge">${typeName(q.type)}</span>${srcBadge}
+      <button class="qaudio" onclick="speak(this.dataset.t,1)" data-t="${escAttr(q.q)}">🔊</button>
+    </div>`;
+    if(q.type==='mcq'){
+      inner+=q.options.map((o,oi)=>`<label class="opt" data-q="${qi}" data-o="${oi}" onclick="selMcq(${qi},${oi})">${o}</label>`).join('');
+      inner+=`<button class="btn" style="margin-top:8px" onclick="checkMcq(${qi})">تأكيد الإجابة</button>`;
+    } else if(q.type==='tf'){
+      inner+=`<div class="tf-wrap">
+        <label class="opt" data-q="${qi}" data-o="true" onclick="selTf(${qi},true)">✔️ صح</label>
+        <label class="opt" data-q="${qi}" data-o="false" onclick="selTf(${qi},false)">✖️ خطأ</label>
+      </div>
+      <button class="btn" style="margin-top:8px" onclick="checkTf(${qi})">تأكيد الإجابة</button>`;
+    } else {
+      inner+=`<textarea id="open-${qi}" placeholder="اكتب إجابتك هنا..."></textarea>
+      <button class="btn" style="margin-top:8px" onclick="checkOpen(${qi})">صحّح إجابتي</button>`;
+    }
+    inner+=`<div class="feedback" id="fb-${qi}"></div>`;
+    return `<div class="q" id="q-${qi}">${inner}</div>`;
+  }).join('');
+}
+function escAttr(s){ return s.replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function typeName(t){return t==='mcq'?'اختيار من متعدد':t==='tf'?'صح / خطأ':'سؤال مقالي';}
+
+function selMcq(qi,oi){
+  if(answered[qi])return;
+  selections[qi]=oi;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>e.classList.remove('sel'));
+  document.querySelector(`.opt[data-q="${qi}"][data-o="${oi}"]`).classList.add('sel');
+}
+function selTf(qi,val){
+  if(answered[qi])return;
+  selections[qi]=val;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>e.classList.remove('sel'));
+  document.querySelector(`.opt[data-q="${qi}"][data-o="${val}"]`).classList.add('sel');
+}
+function checkMcq(qi){
+  if(answered[qi])return;
+  const q=activeQuestions[qi];
+  if(selections[qi]===undefined){toast(qi,'اختر إجابة أولًا.');return;}
+  answered[qi]=true;
+  const sel=selections[qi];
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>{
+    const oi=+e.dataset.o;
+    if(oi===q.answer)e.classList.add('correct');
+    if(oi===sel&&sel!==q.answer)e.classList.add('wrong');
+  });
+  const ok=sel===q.answer;
+  feedback(qi,ok,(ok?'✅ إجابة صحيحة! ':'❌ غير صحيحة. الصحيح: «'+q.options[q.answer]+'». ')+q.explain);
+  updateScore();
+}
+function checkTf(qi){
+  if(answered[qi])return;
+  const q=activeQuestions[qi];
+  if(selections[qi]===undefined){toast(qi,'اختر صح أو خطأ أولًا.');return;}
+  answered[qi]=true;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>{
+    const v=e.dataset.o==='true';
+    if(v===q.answer)e.classList.add('correct');
+    if(v===selections[qi]&&selections[qi]!==q.answer)e.classList.add('wrong');
+  });
+  const ok=selections[qi]===q.answer;
+  feedback(qi,ok,(ok?'✅ صحيح! ':'❌ غير صحيح. الإجابة: «'+(q.answer?'صح':'خطأ')+'». ')+q.explain);
+  updateScore();
+}
+function checkOpen(qi){
+  if(answered[qi])return;
+  const q=activeQuestions[qi];
+  const val=(document.getElementById('open-'+qi).value||'').trim();
+  if(!val){toast(qi,'اكتب إجابتك أولًا.');return;}
+  answered[qi]=true;
+  const norm=s=>s.replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/[ىي]/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');
+  const ans=norm(val);
+  let hit=0; q.keywords.forEach(k=>{ if(ans.includes(norm(k))) hit++; });
+  const ratio=hit/q.keywords.length;
+  const ok=ratio>=0.5;
+  scoreOpen[qi]=ok;
+  let msg=`<div class="ftitle">${ok?'✅ إجابة جيدة!':'⚠️ إجابتك ناقصة'}</div>`;
+  msg+=`<div class="small">طابقت ${hit} من ${q.keywords.length} من النقاط الأساسية.</div>`;
+  msg+=`<div style="margin-top:8px"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  msg+=`<div style="margin-top:8px"><b>شرح:</b> ${q.explain}</div>`;
+  msg+=`<button class="qaudio" style="margin-top:8px" data-t="${escAttr(q.model)}" onclick="speak(this.dataset.t,1)">🔊 اسمع الإجابة النموذجية</button>`;
+  const fb=document.getElementById('fb-'+qi);
+  fb.className='feedback show '+(ok?'good':'poor'); fb.innerHTML=msg;
+  updateScore();
+}
+function feedback(qi,ok,text){
+  const fb=document.getElementById('fb-'+qi);
+  fb.className='feedback show '+(ok?'good':'poor');
+  fb.innerHTML=`<div>${text}</div>
+    <button class="qaudio" style="margin-top:8px" data-t="${escAttr(text.replace(/[«»]/g,''))}" onclick="speak(this.dataset.t,1)">🔊 اسمع الشرح</button>`;
+}
+function toast(qi,t){
+  const fb=document.getElementById('fb-'+qi);
+  fb.className='feedback show poor'; fb.innerHTML=t;
+}
+function updateScore(){
+  let correct=0;
+  activeQuestions.forEach((q,qi)=>{
+    if(!answered[qi])return;
+    if(q.type==='mcq'&&selections[qi]===q.answer)correct++;
+    else if(q.type==='tf'&&selections[qi]===q.answer)correct++;
+    else if(q.type==='open'&&scoreOpen[qi])correct++;
+  });
+  const total=activeQuestions.length;
+  const done=Object.keys(answered).length;
+  const sc=document.getElementById('score');
+  if(sc) sc.textContent=`${correct} / ${total}`;
+  const bar=document.getElementById('bar');
+  if(bar) bar.style.width=(done/total*100)+'%';
+}
+
+render();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a077e6793b9c707a',t:'MTc4MDc1Mzk3NQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
